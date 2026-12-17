@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>The Bros — Burgers • Wings • Fries | Smart Waitlist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #060a14;
+      --surface: #0d1526;
+      --surface-2: #15213b;
+      --border: #233559;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --neon-blue: #1a75ff;
+      --neon-blue-bright: #3b9eff;
+      --neon-blue-glow: rgba(26, 117, 255, 0.45);
+      --neon-gold: #ffd000;
+      --neon-gold-warm: #f59e0b;
+      --neon-gold-glow: rgba(255, 208, 0, 0.35);
+      --teal-tile: #1e6f8c;
+      --leather: #b46535;
+      --green: #10b981;
+      --green-dark: #059669;
+      --purple: #8b5cf6;
+      --purple-dark: #6d28d9;
+      --red: #ef4444;
+      --orange: #f97316;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      background:
+        radial-gradient(circle at 15% 0%, rgba(26, 117, 255, 0.16), transparent 42%),
+        radial-gradient(circle at 85% 10%, rgba(255, 208, 0, 0.08), transparent 36%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 52px;
+    }
+
+    /* Top Brand Bar */
+    .topbar {
+      background: rgba(10, 16, 30, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(26, 117, 255, 0.35);
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+      position: sticky; top: 0; z-index: 50;
+      padding: 12px 20px;
+    }
+    .topbar-inner {
+      max-width: 1040px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .neon-sign-badge {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: radial-gradient(circle at 50% 45%, #0c2666 0%, #050d21 80%);
+      border: 2.5px solid var(--neon-blue-bright);
+      box-shadow: 0 0 14px var(--neon-blue-glow), inset 0 0 12px var(--neon-blue-glow);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .neon-sign-badge span {
+      font-family: 'Pacifico', cursive;
+      color: var(--neon-gold);
+      font-size: 0.92rem;
+      line-height: 1;
+      text-shadow: 0 0 8px var(--neon-gold-glow);
+      transform: rotate(-6deg);
+    }
+    .brand-text h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.45rem;
+      font-weight: 400;
+      color: var(--neon-gold);
+      text-shadow: 0 0 12px var(--neon-gold-glow);
+      line-height: 1.1;
+    }
+    .brand-text p {
+      font-size: 0.72rem;
+      color: #93c5fd;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .top-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .env-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--text); padding: 7px 13px; border-radius: 999px;
+      font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    }
+    .env-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--neon-gold); }
+    .env-pill.live { border-color: var(--green); }
+    .env-pill.live .env-dot { background: var(--green); box-shadow: 0 0 8px var(--green); }
+    .btn-ghost {
+      background: var(--surface-2); color: #e2e8f0; border: 1px solid var(--border);
+      padding: 7px 12px; border-radius: 10px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+    .btn-ghost:hover { border-color: var(--neon-blue-bright); }
+
+    /* Main Container */
+    .container { max-width: 1040px; margin: 22px auto 0; padding: 0 18px; }
+
+    /* Branch + Primary Nav */
+    .controls-row {
+      display: grid; grid-template-columns: 280px 1fr; gap: 14px; margin-bottom: 18px;
+    }
+    @media (max-width: 780px) { .controls-row { grid-template-columns: 1fr; } }
+
+    .branch-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      background: var(--surface); padding: 5px; border-radius: 14px; border: 1px solid var(--border);
+    }
+    .branch-tab {
+      padding: 10px 8px; border: none; border-radius: 10px; font-size: 0.9rem; font-weight: 800;
+      cursor: pointer; background: transparent; color: var(--muted); transition: 0.15s;
+    }
+    .branch-tab.active {
+      background: var(--neon-gold); color: #060a14;
+      box-shadow: 0 0 14px var(--neon-gold-glow);
+    }
+
+    .nav-tabs {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+      background: var(--surface); padding: 5px; border-radius: 14px; border: 1px solid var(--border);
+    }
+    @media (max-width: 560px) { .nav-tabs { grid-template-columns: 1fr 1fr; } }
+    .nav-tab {
+      padding: 10px 8px; border: none; border-radius: 10px; font-size: 0.86rem; font-weight: 700;
+      cursor: pointer; background: transparent; color: var(--muted); transition: 0.15s;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .nav-tab.active {
+      background: linear-gradient(135deg, #103a8f, #1a75ff);
+      color: #fff;
+      box-shadow: 0 0 14px rgba(26, 117, 255, 0.35);
+    }
+    .count-pill {
+      background: var(--neon-gold); color: #060a14; font-size: 0.72rem; font-weight: 900;
+      padding: 1px 7px; border-radius: 999px;
+    }
+
+    /* Banner */
+    .banner {
+      margin-bottom: 16px; padding: 14px 16px; border-radius: 14px;
+      font-size: 0.94rem; font-weight: 600; display: none; line-height: 1.4;
+    }
+    .banner.success { display: block; background: #064e3b; border: 1px solid var(--green); color: #ecfdf5; }
+    .banner.empty { display: block; background: var(--surface-2); border: 1px solid var(--neon-blue); color: #dbeafe; }
+    .banner.error { display: block; background: #7f1d1d; border: 1px solid var(--red); color: #fef2f2; }
+
+    .hidden { display: none !important; }
+
+    /* ==================== 1. CLEANER VIEW ==================== */
+    .cards { display: flex; flex-direction: column; gap: 14px; }
+    .table-btn {
+      width: 100%; border: 1px solid rgba(255,255,255,0.12); border-radius: 18px; padding: 22px 22px; text-align: left;
+      cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+      transition: transform 0.1s, opacity 0.15s; box-shadow: 0 8px 22px rgba(0,0,0,0.35);
+    }
+    .table-btn:active { transform: scale(0.985); }
+    .table-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-standard { background: linear-gradient(135deg, #10b981, #047857); color: #fff; }
+    .btn-booth { background: linear-gradient(135deg, #7c3aed, #4c1d95); color: #fff; }
+    .btn-large { background: linear-gradient(135deg, #1a75ff, #0b3b9c); color: #fff; }
+    .btn-info h2 { font-size: 1.22rem; font-weight: 800; }
+    .btn-info p { font-size: 0.88rem; opacity: 0.9; margin-top: 4px; }
+    .badge { background: rgba(0,0,0,0.28); padding: 10px 16px; border-radius: 14px; text-align: center; min-width: 92px; border: 1px solid rgba(255,255,255,0.12); }
+    .badge .num { font-size: 1.5rem; font-weight: 900; display: block; line-height: 1.1; }
+    .badge .lbl { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.85; }
+
+    .log-box {
+      margin-top: 20px; background: var(--surface); border-radius: 16px;
+      padding: 16px 18px; border: 1px solid var(--border);
+    }
+    .log-box h3 { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.08em; color: #93c5fd; margin-bottom: 10px; }
+    .log-item { font-size: 0.88rem; padding: 8px 0; border-bottom: 1px solid var(--surface-2); color: #e2e8f0; }
+    .log-item:last-child { border-bottom: none; }
+    .muted { color: var(--muted); font-size: 0.86rem; line-height: 1.45; }
+
+    /* ==================== 2. HOST OVERRIDES VIEW ==================== */
+    .walkin-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px; margin-bottom: 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    }
+    .walkin-card input, .walkin-card select {
+      background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      padding: 10px 12px; border-radius: 10px; font-size: 0.92rem;
+    }
+    .walkin-card input { flex: 1; min-width: 160px; }
+    .btn-add {
+      background: var(--neon-gold); color: #060a14; border: none; padding: 10px 16px;
+      border-radius: 10px; font-weight: 800; cursor: pointer;
+    }
+    .list { display: flex; flex-direction: column; gap: 10px; }
+    .guest-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 15px 16px; display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px;
+    }
+    .guest-card.notified { border-color: var(--neon-gold); background: #141c33; box-shadow: 0 0 14px rgba(255, 208, 0, 0.12); }
+    .guest-info h3 { font-size: 1.06rem; font-weight: 800; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .guest-meta { font-size: 0.84rem; color: var(--muted); margin-top: 4px; }
+    .pill { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; letter-spacing: 0.04em; }
+    .pill-waiting { background: #1a75ff; color: #eff6ff; }
+    .pill-notified { background: var(--neon-gold); color: #060a14; }
+    .pill-hu { background: #4c1d95; color: #ede9fe; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .act-btn { border: none; padding: 9px 13px; border-radius: 10px; font-size: 0.84rem; font-weight: 700; cursor: pointer; color: #fff; }
+    .act-seat { background: var(--green); color: #060a14; }
+    .act-call { background: var(--neon-blue); }
+    .act-noshow { background: var(--orange); }
+    .act-cancel { background: #475569; }
+    .empty-state {
+      text-align: center; padding: 38px 20px; color: #64748b;
+      background: var(--surface); border-radius: 16px; border: 1px dashed var(--border);
+    }
+
+    /* ==================== 3. FLOOR-PLAN MAP VIEW ==================== */
+    .map-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; align-items: start; }
+    @media (max-width: 820px) { .map-grid { grid-template-columns: 1fr; } }
+    .panel {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 18px;
+    }
+    .panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 8px; }
+    .panel-header h2 { font-size: 1.02rem; font-weight: 800; }
+    .sub-toggle { display: inline-flex; background: var(--bg); padding: 4px; border-radius: 10px; border: 1px solid var(--border); gap: 4px; }
+    .sub-btn {
+      border: none; background: transparent; color: var(--muted); padding: 6px 10px;
+      border-radius: 7px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    }
+    .sub-btn.active { background: var(--neon-blue); color: #fff; }
+    .combine-btn {
+      background: var(--surface-2); color: #e2e8f0; border: 1px solid var(--border);
+      padding: 6px 11px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    }
+    .combine-btn.on { background: var(--purple); border-color: var(--purple); color: #fff; }
+
+    .svg-wrap {
+      background: #070c17; border: 1px solid #1e335c; border-radius: 14px; padding: 10px; overflow: hidden;
+    }
+    svg.floorplan { width: 100%; height: auto; display: block; }
+    .tbl-shape { cursor: pointer; transition: all 0.2s; }
+    .tbl-shape:hover { filter: brightness(1.18); }
+    @keyframes pulseGreen {
+      0% { filter: drop-shadow(0 0 4px rgba(16,185,129,0.7)); }
+      50% { filter: drop-shadow(0 0 18px rgba(16,185,129,1)); }
+      100% { filter: drop-shadow(0 0 4px rgba(16,185,129,0.7)); }
+    }
+    .tbl-active { animation: pulseGreen 1.4s infinite; }
+
+    .wa-mock {
+      background: #0b141a; border: 1px solid #233138; border-radius: 16px; overflow: hidden;
+    }
+    .wa-head { background: #202c33; padding: 12px 14px; display: flex; align-items: center; gap: 10px; }
+    .wa-avatar {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: #0c2666; border: 1.5px solid var(--neon-blue-bright);
+      color: var(--neon-gold); font-family: 'Pacifico', cursive;
+      display: flex; align-items: center; justify-content: center; font-size: 0.72rem;
+    }
+    .wa-body { padding: 14px; }
+    .wa-bubble { background: #202c33; border-radius: 12px; padding: 12px 14px; font-size: 0.88rem; line-height: 1.45; color: #e9edef; }
+    .wa-cta {
+      margin-top: 10px; width: 100%; background: #00a884; color: #0b141a; border: none;
+      padding: 10px; border-radius: 10px; font-weight: 800; font-size: 0.9rem; cursor: pointer;
+    }
+    .countdown-box {
+      margin-top: 12px; background: #064e3b; border: 1px solid var(--green);
+      border-radius: 12px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .countdown-time { font-size: 1.35rem; font-weight: 900; font-variant-numeric: tabular-nums; color: #6ee7b7; }
+    .btn-clear-glow {
+      margin-top: 10px; width: 100%; background: var(--neon-gold); color: #060a14;
+      border: none; padding: 11px; border-radius: 10px; font-weight: 800; font-size: 0.9rem; cursor: pointer;
+    }
+
+    /* ==================== 4. LOCATION WALLET PASS (NO LOYALTY) ==================== */
+    .wallet-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+    @media (max-width: 780px) { .wallet-grid { grid-template-columns: 1fr; } }
+
+    .pass-card {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(26, 117, 255, 0.35), transparent 50%),
+        linear-gradient(155deg, #07122b 0%, #0d2252 55%, #091326 100%);
+      border: 2px solid var(--neon-blue-bright);
+      box-shadow: 0 0 24px rgba(26, 117, 255, 0.28), 0 18px 36px rgba(0,0,0,0.5);
+      border-radius: 22px; padding: 22px;
+      position: relative; overflow: hidden;
+    }
+    .pass-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .pass-brand { display: flex; align-items: center; gap: 10px; }
+    .pass-brand-title {
+      font-family: 'Pacifico', cursive; font-size: 1.4rem; color: var(--neon-gold);
+      text-shadow: 0 0 10px var(--neon-gold-glow);
+    }
+    .pass-tag {
+      background: rgba(255, 208, 0, 0.15); color: var(--neon-gold);
+      border: 1px solid rgba(255, 208, 0, 0.45);
+      padding: 4px 10px; border-radius: 999px; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.05em;
+    }
+    .pass-tagline {
+      font-size: 0.76rem; color: #93c5fd; text-transform: uppercase; letter-spacing: 0.14em;
+      font-weight: 800; margin-bottom: 18px;
+    }
+    .pass-loc-box {
+      background: rgba(6, 10, 20, 0.65); border: 1px solid rgba(59, 158, 255, 0.3);
+      border-radius: 14px; padding: 13px 14px; margin-bottom: 16px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .pass-loc-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; gap: 8px; }
+    .pass-loc-name { font-weight: 800; color: #fff; }
+    .pass-loc-coords { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.74rem; color: #93c5fd; }
+
+    .nfc-strip {
+      background: #ffffff; color: #060a14; border-radius: 14px; padding: 12px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .wallet-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+    .btn-apple { background: #000; color: #fff; border: 1px solid #334155; padding: 12px; border-radius: 12px; font-weight: 700; cursor: pointer; font-size: 0.88rem; }
+    .btn-google { background: #15213b; color: #fff; border: 1px solid var(--neon-blue-bright); padding: 12px; border-radius: 12px; font-weight: 700; cursor: pointer; font-size: 0.88rem; }
+
+    .phone-lock {
+      background: linear-gradient(180deg, #070d1f 0%, #0f1e47 100%);
+      border: 3px solid #233559; border-radius: 28px; padding: 20px 16px;
+      text-align: center; min-height: 360px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .lock-clock { font-size: 2.6rem; font-weight: 800; letter-spacing: -0.03em; margin-top: 6px; }
+    .lock-date { font-size: 0.85rem; color: #cbd5e1; }
+    .lock-notif {
+      background: rgba(13, 21, 38, 0.94); backdrop-filter: blur(10px);
+      border: 1px solid var(--neon-blue-bright);
+      box-shadow: 0 0 18px rgba(26, 117, 255, 0.3);
+      border-radius: 16px; padding: 13px 14px; text-align: left; margin-top: 18px;
+      transition: transform 0.25s, opacity 0.25s;
+    }
+    .lock-notif.pop { transform: scale(1.02); }
+    .geo-slider { width: 100%; margin: 12px 0 6px; accent-color: var(--neon-gold); }
+  </style>
+</head>
+<body>
+  <!-- TOP BRAND BAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="neon-sign-badge"><span>Bros</span></div>
+        <div class="brand-text">
+          <h1>The Bros</h1>
+          <p>★ Burgers • Wings • Fries ★</p>
+        </div>
+      </div>
+      <div class="top-controls">
+        <button id="env-toggle" class="env-pill" onclick="toggleEnvMode()" title="Switch between Demo Mode and Live n8n Backend">
+          <span class="env-dot"></span>
+          <span id="env-label">Demo Mode</span>
+        </button>
+        <button class="btn-ghost" onclick="refreshData()">↻ Sync</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- BRANCH + SECTION NAVIGATION -->
+    <div id="top-nav-row" class="controls-row">
+      <div class="branch-tabs">
+        <button id="tab-mm" class="branch-tab" onclick="selectBranch('Mar Mikhael')">Mar Mikhael</button>
+        <button id="tab-nac" class="branch-tab" onclick="selectBranch('Naccache')">Naccache</button>
+      </div>
+      <div class="nav-tabs">
+        <button id="nav-cleaner" class="nav-tab active" onclick="selectView('cleaner')">Cleaner</button>
+        <button id="nav-host" class="nav-tab" onclick="selectView('host')">Host <span id="host-pill" class="count-pill">0</span></button>
+        <button id="nav-map" class="nav-tab" onclick="selectView('map')">Live Map</button>
+        <button id="nav-wallet" class="nav-tab" onclick="selectView('wallet')">Wallet Card</button>
+      </div>
+    </div>
+
+    <div id="status-banner" class="banner"></div>
+
+    <!-- ==================== VIEW 1: CLEANER CONSOLE ==================== -->
+    <section id="view-cleaner">
+      <div id="cleaner-buttons" class="cards"></div>
+      <div class="log-box">
+        <h3>Recent Activity Log</h3>
+        <div id="activity-log"><div class="muted">No actions taken yet this session.</div></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: HOST OVERRIDES ==================== -->
+    <section id="view-host" class="hidden">
+      <div class="walkin-card">
+        <input id="walkin-name" type="text" placeholder="Walk-in guest name..." />
+        <select id="walkin-size">
+          <option value="2|Standard 1-4">1–2 guests (Standard)</option>
+          <option value="4|Standard 1-4">3–4 guests (Standard)</option>
+          <option value="6|Large 5-6">5–6 guests (Large 5–6)</option>
+          <option value="8|Large 7-8+">7–8+ guests (Large 7–8+)</option>
+        </select>
+        <button id="btn-add-walkin" class="btn-add" onclick="addWalkIn()">+ Add Walk-In</button>
+      </div>
+      <div id="host-queue-list" class="list"></div>
+    </section>
+
+    <!-- ==================== VIEW 3: LIVE FLOOR-PLAN MAP ==================== -->
+    <section id="view-map" class="hidden">
+      <div class="map-grid">
+        <div class="panel">
+          <div class="panel-header">
+            <h2 id="map-title">Mar Mikhael — Interactive Floor Plan</h2>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <button id="combine-toggle" class="combine-btn hidden" onclick="toggleCombineMode()">Combine 2 Tables: OFF</button>
+              <div class="sub-toggle">
+                <button id="map-mode-cleaner" class="sub-btn active" onclick="setMapPerspective('cleaner')">Staff View</button>
+                <button id="map-mode-customer" class="sub-btn" onclick="setMapPerspective('customer')">Customer View</button>
+              </div>
+            </div>
+          </div>
+          <div class="svg-wrap" id="svg-container"></div>
+          <p class="muted" style="margin-top:10px;" id="map-hint">
+            Tap any table when cleaned to light it up green for the next party. <strong>Tap a glowing green table again</strong> once the customer is seated to turn off the glow.
+          </p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>WhatsApp Table Ready Preview</h2>
+          </div>
+          <div class="wa-mock">
+            <div class="wa-head">
+              <div class="wa-avatar">Bros</div>
+              <div>
+                <div style="font-weight:800; font-size:0.92rem;">The Bros</div>
+                <div style="font-size:0.74rem; color:#8696a0;">Official Business Account</div>
+              </div>
+            </div>
+            <div class="wa-body">
+              <div class="wa-bubble" id="wa-msg-text">
+                Tap a table on the floor plan to assign it to the next waiting party and preview their WhatsApp alert.
+              </div>
+              <button class="wa-cta" onclick="setMapPerspective('customer')">📍 View My Table</button>
+            </div>
+          </div>
+
+          <div id="customer-countdown" class="countdown-box hidden">
+            <div>
+              <div style="font-size:0.74rem; text-transform:uppercase; color:#a7f3d0; font-weight:700;">Table Held For</div>
+              <div id="cd-guest-label" style="font-weight:800; font-size:0.95rem; margin-top:2px;">Maya (4 Guests)</div>
+            </div>
+            <div class="countdown-time" id="cd-timer">10:00</div>
+          </div>
+
+          <button id="btn-clear-glow" class="btn-clear-glow hidden" onclick="markActiveTableSeated()">
+            ✓ Customer Seated — Stop Table Glow
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: LOCATION WALLET CARD (NFC) ==================== -->
+    <section id="view-wallet" class="hidden">
+      <div class="wallet-grid">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>The Bros — Wallet Proximity Card</h2>
+            <span class="pill pill-notified">NFC Tap-to-Add</span>
+          </div>
+          <div class="pass-card">
+            <div class="pass-top">
+              <div class="pass-brand">
+                <div class="neon-sign-badge" style="width:40px;height:40px;"><span style="font-size:0.76rem;">Bros</span></div>
+                <div class="pass-brand-title">The Bros</div>
+              </div>
+              <span class="pass-tag">LOCATION CARD</span>
+            </div>
+            <div class="pass-tagline">★ Burgers • Wings • Fries ★</div>
+
+            <div class="pass-loc-box">
+              <div class="pass-loc-row">
+                <span class="pass-loc-name">📍 Mar Mikhael</span>
+                <span class="pass-loc-coords">33.89749, 35.52728</span>
+              </div>
+              <div class="pass-loc-row">
+                <span class="pass-loc-name">📍 Naccache</span>
+                <span class="pass-loc-coords">33.91968, 35.58867</span>
+              </div>
+            </div>
+
+            <div class="nfc-strip">
+              <div>
+                <div style="font-weight:800; font-size:0.86rem;">NFC Table Stand Ready</div>
+                <div style="font-size:0.74rem; color:#475569; margin-top:2px;">1 tap saves to Apple or Google Wallet • 100m auto-alerts</div>
+              </div>
+              <div style="font-size:1.35rem;">📶</div>
+            </div>
+          </div>
+
+          <div class="wallet-btns">
+            <button class="btn-apple" onclick="openWalletPass('apple')"> Add to Apple Wallet</button>
+            <button class="btn-google" onclick="openWalletPass('google')">G Add to Google Wallet</button>
+          </div>
+
+          <p class="muted" style="margin-top:12px;">
+            Pure location-alert card (no points or stamping). Program your <strong>NTAG215 NFC stand</strong> to open <code>?view=wallet&amp;autoadd=1</code>—iPhones and Androids automatically launch their native Wallet pass.
+          </p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>100m Proximity Alert Simulator</h2>
+          </div>
+          <div class="phone-lock">
+            <div>
+              <div class="lock-date">Thursday, Dec 17</div>
+              <div class="lock-clock">19:42</div>
+              <div id="lock-notif-card" class="lock-notif">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                  <span style="font-size:0.75rem; font-weight:800; color:var(--neon-gold);">THE BROS • WALLET</span>
+                  <span style="font-size:0.72rem; color:#94a3b8;">now</span>
+                </div>
+                <div id="lock-notif-body" style="font-size:0.88rem; color:#f8fafc; line-height:1.38;">
+                  You're right around the corner from The Bros (Mar Mikhael)! Craving burgers, wings &amp; fries? Stop by!
+                </div>
+              </div>
+            </div>
+
+            <div style="text-align:left; background:rgba(6,10,20,0.75); padding:12px; border-radius:14px; border:1px solid #233559;">
+              <div style="display:flex; justify-content:space-between; font-size:0.82rem; font-weight:700;">
+                <span>Distance from <span id="geo-branch-lbl">Mar Mikhael</span>:</span>
+                <span id="geo-dist-val" style="color:var(--green);">45m (Inside 100m Geofence)</span>
+              </div>
+              <input id="geo-slider" class="geo-slider" type="range" min="10" max="250" value="45" oninput="updateGeoSim(this.value)" />
+              <div style="display:flex; justify-content:space-between; font-size:0.72rem; color:#94a3b8;">
+                <span>10m (At Door)</span>
+                <span>100m Trigger</span>
+                <span>250m (Away)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ==================== CONFIG ====================
+    const N8N_BASE_URL = "https://my-automation-brain.onrender.com/webhook";
+
+    // PASTE YOUR REAL SIGNED PASS LINKS HERE (from Pass2U / PassKit / Badge)
+    // Once pasted, clicking "Add to Apple/Google Wallet" or tapping an NFC tag (?view=wallet&autoadd=1)
+    // will immediately open the real native Wallet pass on the customer's phone.
+    const WALLET_CONFIG = {
+      appleWalletUrl: "",  // e.g. "https://www.pass2u.net/d/YOUR_PASS_ID"
+      googleWalletUrl: ""  // e.g. "https://pay.google.com/gp/v/save/YOUR_JWT"
+    };
+
+    const BRANCH_COORDS = {
+      "Mar Mikhael": { lat: 33.89748981299311, lng: 35.52728171801993 },
+      "Naccache":    { lat: 33.91968401491375, lng: 35.588672228836266 }
+    };
+
+    let isLiveMode = false;
+    let currentBranch = "Mar Mikhael";
+    let currentView = "cleaner";
+    let mapPerspective = "cleaner";
+    let combineMode = false;
+    let selectedTables = [];        // Currently glowing green table IDs
+    let activeTableGuestId = null;  // Row_ID of the guest assigned to the glowing table
+    let countdownInterval = null;
+    const logs = [];
+
+    const DATA = {
+      "Mar Mikhael": [
+        { Row_ID: "mm-1", Branch: "Mar Mikhael", Customer_Name: "Rami", Phone_Normalized: "96170111222", Party_Size: 2, Table_Category: "Standard 1-4", Status: "Waiting", HeadsUp_Sent: "No", Notified_Time: "" },
+        { Row_ID: "mm-2", Branch: "Mar Mikhael", Customer_Name: "Maya", Phone_Normalized: "96171222333", Party_Size: 4, Table_Category: "Standard 1-4", Status: "Waiting", HeadsUp_Sent: "No", Notified_Time: "" },
+        { Row_ID: "mm-3", Branch: "Mar Mikhael", Customer_Name: "Karim", Phone_Normalized: "96176333444", Party_Size: 3, Table_Category: "Standard 1-4", Status: "Waiting", HeadsUp_Sent: "No", Notified_Time: "" },
+        { Row_ID: "mm-4", Branch: "Mar Mikhael", Customer_Name: "Nour & Friends", Phone_Normalized: "96103444555", Party_Size: 6, Table_Category: "Large 5-6", Status: "Waiting", HeadsUp_Sent: "No", Notified_Time: "" }
+      ],
+      "Naccache": [
+        { Row_ID: "nac-1", Branch: "Naccache", Customer_Name: "Patrick", Phone_Normalized: "9289592769", Party_Size: 4, Table_Category: "Standard 1-4", Status: "Waiting", HeadsUp_Sent: "No", Notified_Time: "" },
+        { Row_ID: "nac-2", Branch: "Naccache", Customer_Name: "Lea", Phone_Normalized: "96170555666", Party_Size: 2, Table_Category: "Standard 1-4", Status: "Waiting", HeadsUp_Sent: "No", Notified_Time: "" },
+        { Row_ID: "nac-3", Branch: "Naccache", Customer_Name: "Jad Group", Phone_Normalized: "96171777888", Party_Size: 8, Table_Category: "Large 7-8+", Status: "Waiting", HeadsUp_Sent: "No", Notified_Time: "" },
+        { Row_ID: "nac-4", Branch: "Naccache", Customer_Name: "Tarek Family", Phone_Normalized: "96176888999", Party_Size: 5, Table_Category: "Large 5-6", Status: "Waiting", HeadsUp_Sent: "No", Notified_Time: "" }
+      ]
+    };
+
+    const FLOORPLANS = {
+      "Mar Mikhael": [
+        { id: "T1", label: "T1", type: "standard", shape: "rect", x: 55, y: 70, w: 68, h: 68 },
+        { id: "T2", label: "T2", type: "standard", shape: "rect", x: 155, y: 70, w: 68, h: 68 },
+        { id: "T3", label: "T3", type: "standard", shape: "rect", x: 55, y: 170, w: 68, h: 68 },
+        { id: "T4", label: "T4", type: "standard", shape: "rect", x: 155, y: 170, w: 68, h: 68 },
+        { id: "L1", label: "Bench 1 (6-8)", type: "large_bench", shape: "rect", x: 300, y: 70, w: 155, h: 62 },
+        { id: "L2", label: "Bench 2 (6-8)", type: "large_bench", shape: "rect", x: 300, y: 172, w: 155, h: 62 }
+      ],
+      "Naccache": [
+        { id: "N1", label: "N1", type: "standard", shape: "rect", x: 50, y: 70, w: 64, h: 64 },
+        { id: "N2", label: "N2", type: "standard", shape: "rect", x: 130, y: 70, w: 64, h: 64 },
+        { id: "N3", label: "N3", type: "standard", shape: "rect", x: 50, y: 168, w: 64, h: 64 },
+        { id: "N4", label: "N4", type: "standard", shape: "rect", x: 130, y: 168, w: 64, h: 64 },
+        { id: "B1", label: "Booth 1 (5-6)", type: "circular_booth", shape: "circle", cx: 315, cy: 102, r: 38 },
+        { id: "B2", label: "Booth 2 (5-6)", type: "circular_booth", shape: "circle", cx: 420, cy: 102, r: 38 },
+        { id: "B3", label: "Booth 3 (5-6)", type: "circular_booth", shape: "circle", cx: 368, cy: 202, r: 38 }
+      ]
+    };
+
+    // ==================== HELPERS ====================
+    function showBanner(msg, type) {
+      const b = document.getElementById("status-banner");
+      b.className = "banner " + type;
+      b.innerHTML = msg;
+    }
+
+    function addLog(branch, text) {
+      const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      logs.unshift(`<strong>[${time}] ${branch}:</strong> ${text}`);
+      if (logs.length > 8) logs.pop();
+      document.getElementById("activity-log").innerHTML = logs.map(l => `<div class="log-item">${l}</div>`).join("");
+    }
+
+    function getCounts(branch) {
+      const waiting = (DATA[branch] || []).filter(r => r.Status === "Waiting");
+      return {
+        standard: waiting.filter(r => r.Table_Category === "Standard 1-4").length,
+        large56: waiting.filter(r => r.Table_Category === "Large 5-6").length,
+        large78: waiting.filter(r => r.Table_Category === "Large 7-8+").length,
+        largeTotal: waiting.filter(r => r.Table_Category !== "Standard 1-4").length
+      };
+    }
+
+    function toggleEnvMode() {
+      isLiveMode = !isLiveMode;
+      const pill = document.getElementById("env-toggle");
+      pill.classList.toggle("live", isLiveMode);
+      document.getElementById("env-label").textContent = isLiveMode ? "Live n8n" : "Demo Mode";
+      showBanner(
+        isLiveMode
+          ? "Connected to Live n8n backend (<code>my-automation-brain.onrender.com</code>)."
+          : "Switched to <strong>Demo Mode</strong>. All actions run locally with sample data.",
+        isLiveMode ? "success" : "empty"
+      );
+    }
+
+    function refreshData() {
+      renderAll();
+      showBanner(isLiveMode ? "Live n8n sync ready." : "Demo data refreshed.", "empty");
+    }
+
+    function clearMapGlowUI() {
+      selectedTables = [];
+      activeTableGuestId = null;
+      if (countdownInterval) clearInterval(countdownInterval);
+      document.getElementById("customer-countdown").classList.add("hidden");
+      document.getElementById("btn-clear-glow").classList.add("hidden");
+      document.getElementById("wa-msg-text").textContent =
+        "Tap a table on the floor plan to assign it to the next waiting party and preview their WhatsApp alert.";
+    }
+
+    function selectBranch(branch) {
+      currentBranch = branch;
+      combineMode = false;
+      clearMapGlowUI();
+      document.getElementById("tab-mm").classList.toggle("active", branch === "Mar Mikhael");
+      document.getElementById("tab-nac").classList.toggle("active", branch === "Naccache");
+      document.getElementById("combine-toggle").classList.toggle("hidden", branch !== "Naccache");
+      document.getElementById("combine-toggle").classList.remove("on");
+      document.getElementById("combine-toggle").textContent = "Combine 2 Tables: OFF";
+      document.getElementById("geo-branch-lbl").textContent = branch;
+      updateGeoSim(document.getElementById("geo-slider").value);
+      renderAll();
+    }
+
+    function selectView(view) {
+      currentView = view;
+      ["cleaner", "host", "map", "wallet"].forEach(v => {
+        document.getElementById("nav-" + v).classList.toggle("active", v === view);
+        document.getElementById("view-" + v).classList.toggle("hidden", v !== view);
+      });
+      renderAll();
+    }
+
+    function renderAll() {
+      const activeCount = (DATA[currentBranch] || []).filter(r => r.Status === "Waiting" || r.Status === "Notified").length;
+      document.getElementById("host-pill").textContent = activeCount;
+      renderCleanerButtons();
+      renderHostQueue();
+      renderFloorplan();
+    }
+
+    // ==================== 1. CLEANER LOGIC ====================
+    function renderCleanerButtons() {
+      const c = getCounts(currentBranch);
+      const container = document.getElementById("cleaner-buttons");
+      if (currentBranch === "Mar Mikhael") {
+        container.innerHTML = `
+          <button class="table-btn btn-standard" onclick="markReady('Mar Mikhael', 'standard')">
+            <div class="btn-info"><h2>Standard Table Ready (1–4 Guests)</h2><p>Calls next 1–4 party in strict FIFO order</p></div>
+            <div class="badge"><span class="num">${c.standard}</span><span class="lbl">Waiting</span></div>
+          </button>
+          <button class="table-btn btn-large" onclick="markReady('Mar Mikhael', 'large_bench')">
+            <div class="btn-info"><h2>Large Bench Ready (5–8+ Guests)</h2><p>Calls next 5–8+ party in strict FIFO order</p></div>
+            <div class="badge"><span class="num">${c.largeTotal}</span><span class="lbl">Waiting</span></div>
+          </button>`;
+      } else {
+        container.innerHTML = `
+          <button class="table-btn btn-standard" onclick="markReady('Naccache', 'standard')">
+            <div class="btn-info"><h2>Standard Table Ready (1–4 Guests)</h2><p>Calls next 1–4 party in strict FIFO order</p></div>
+            <div class="badge"><span class="num">${c.standard}</span><span class="lbl">Waiting</span></div>
+          </button>
+          <button class="table-btn btn-booth" onclick="markReady('Naccache', 'circular_booth')">
+            <div class="btn-info"><h2>Circular Booth Ready (5–6 Max)</h2><p>Calls next 5–6 party (automatically skips 7–8+)</p></div>
+            <div class="badge"><span class="num">${c.large56}</span><span class="lbl">5–6 Waiting</span></div>
+          </button>
+          <button class="table-btn btn-large" onclick="markReady('Naccache', 'combined_table')">
+            <div class="btn-info"><h2>Combined Table Ready (7–8+ Guests)</h2><p>Prioritizes 7–8+ parties (fallback 5–6)</p></div>
+            <div class="badge"><span class="num">${c.large78}</span><span class="lbl">7–8+ Waiting</span></div>
+          </button>`;
+      }
+    }
+
+    async function markReady(branch, tableType, tableLabelOverride) {
+      if (isLiveMode) {
+        showBanner("Sending to n8n...", "empty");
+        try {
+          const res = await fetch(`${N8N_BASE_URL}/bros-table-ready`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ branch, tableType })
+          });
+          const data = await res.json();
+          if (data.updatedRows) DATA[branch] = data.updatedRows;
+          renderAll();
+          showBanner(data.message || "Queue checked.", data.matched ? "success" : "empty");
+          addLog(branch, data.summaryText || data.message);
+          return data;
+        } catch (err) {
+          showBanner("n8n connection error (check CORS or switch to Demo Mode): " + err.message, "error");
+          return null;
+        }
+      }
+
+      const waiting = (DATA[branch] || []).filter(r => r.Status === "Waiting");
+      let eligible = [];
+      let poolFilter = () => false;
+
+      if (tableType === "standard") {
+        eligible = waiting.filter(r => r.Table_Category === "Standard 1-4");
+        poolFilter = r => r.Table_Category === "Standard 1-4";
+      } else if (branch === "Naccache" && tableType === "circular_booth") {
+        eligible = waiting.filter(r => r.Table_Category === "Large 5-6");
+        poolFilter = r => r.Table_Category === "Large 5-6";
+      } else if (branch === "Naccache" && tableType === "combined_table") {
+        const l78 = waiting.filter(r => r.Table_Category === "Large 7-8+");
+        const l56 = waiting.filter(r => r.Table_Category === "Large 5-6");
+        eligible = l78.length ? l78 : l56;
+        poolFilter = r => r.Table_Category !== "Standard 1-4";
+      } else {
+        eligible = waiting.filter(r => r.Table_Category !== "Standard 1-4");
+        poolFilter = r => r.Table_Category !== "Standard 1-4";
+      }
+
+      if (!eligible.length) {
+        const msg = `No waiting parties match this table type at ${branch}.`;
+        showBanner(msg, "empty");
+        addLog(branch, msg);
+        return { matched: false };
+      }
+
+      const matched = eligible[0];
+      const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      matched.Status = "Notified";
+      matched.Notified_Time = now;
+
+      const remainingPool = (DATA[branch] || []).filter(r => r.Status === "Waiting" && poolFilter(r));
+      const huNames = [];
+      [0, 1].forEach(idx => {
+        if (remainingPool[idx] && remainingPool[idx].HeadsUp_Sent !== "Yes") {
+          remainingPool[idx].HeadsUp_Sent = "Yes";
+          huNames.push(`${remainingPool[idx].Customer_Name} (#${idx + 1})`);
+        }
+      });
+
+      const huNote = huNames.length ? ` • Heads-Up sent to: ${huNames.join(", ")}` : "";
+      const tblNote = tableLabelOverride ? ` [${tableLabelOverride}]` : "";
+      const msg = `✅ <strong>Table Ready sent to ${matched.Customer_Name}</strong> (${matched.Party_Size}p)${tblNote}${huNote}`;
+      showBanner(msg, "success");
+      addLog(branch, `Called ${matched.Customer_Name} (${matched.Party_Size}p)${tblNote}${huNote}`);
+      renderAll();
+      return { matched: true, guest: matched };
+    }
+
+    // ==================== 2. HOST OVERRIDES LOGIC ====================
+    function renderHostQueue() {
+      const list = document.getElementById("host-queue-list");
+      const rows = (DATA[currentBranch] || []).filter(r => r.Status === "Waiting" || r.Status === "Notified");
+      if (!rows.length) {
+        list.innerHTML = `<div class="empty-state">No active Waiting or Notified parties at ${currentBranch}.</div>`;
+        return;
+      }
+      list.innerHTML = rows.map(r => {
+        const isNotified = r.Status === "Notified";
+        const huBadge = r.HeadsUp_Sent === "Yes" ? `<span class="pill pill-hu">Heads-Up Sent</span>` : "";
+        const timeNote = r.Notified_Time ? ` • Called at ${r.Notified_Time}` : "";
+        const safeId = String(r.Row_ID).replace(/'/g, "\\'");
+        return `
+          <div class="guest-card ${isNotified ? "notified" : ""}">
+            <div class="guest-info">
+              <h3>${r.Customer_Name} (${r.Party_Size}p)
+                <span class="pill ${isNotified ? "pill-notified" : "pill-waiting"}">${r.Status}</span>${huBadge}
+              </h3>
+              <div class="guest-meta">${r.Table_Category} • ${r.Phone_Normalized === "Walk-in" ? "Walk-in" : "WhatsApp/Telegram linked"}${timeNote}</div>
+            </div>
+            <div class="actions">
+              <button class="act-btn act-seat" onclick="runHostAction('seat', '${safeId}')">✓ Seat</button>
+              <button class="act-btn act-call" onclick="runHostAction('call_now', '${safeId}')">📢 Call Now</button>
+              <button class="act-btn act-noshow" onclick="runHostAction('no_show', '${safeId}')">⏱ No-Show</button>
+              <button class="act-btn act-cancel" onclick="runHostAction('cancel', '${safeId}')">✕ Cancel</button>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    async function runHostAction(action, rowId) {
+      const row = (DATA[currentBranch] || []).find(r => String(r.Row_ID) === String(rowId));
+      if (!row) return;
+
+      if (isLiveMode) {
+        try {
+          const res = await fetch(`${N8N_BASE_URL}/bros-host-action`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              action, branch: currentBranch, rowId: row.Row_ID,
+              customerName: row.Customer_Name, partySize: row.Party_Size, chatId: row.Phone_Normalized
+            })
+          });
+          const out = await res.json();
+          if (out.ok) {
+            row.Status = out.newStatus || "Seated";
+            if (action === "call_now") row.Notified_Time = out.notifiedTime || "";
+            if (action !== "call_now" && String(activeTableGuestId) === String(rowId)) {
+              clearMapGlowUI();
+            }
+            showBanner(out.message, "success");
+            addLog(currentBranch, out.message);
+            renderAll();
+          }
+          return;
+        } catch (err) {
+          showBanner("n8n error: " + err.message, "error");
+          return;
+        }
+      }
+
+      const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      let msg = "";
+      if (action === "seat") { row.Status = "Seated"; msg = `Marked ${row.Customer_Name} as Seated.`; }
+      if (action === "call_now") { row.Status = "Notified"; row.Notified_Time = now; msg = `Manual Call Now sent to ${row.Customer_Name}.`; }
+      if (action === "no_show") { row.Status = "No-Show"; msg = `Marked ${row.Customer_Name} as No-Show (table released).`; }
+      if (action === "cancel") { row.Status = "Canceled"; msg = `Canceled ${row.Customer_Name}.`; }
+
+      if (action !== "call_now" && String(activeTableGuestId) === String(rowId)) {
+        clearMapGlowUI();
+      }
+      showBanner(msg, "success");
+      addLog(currentBranch, msg);
+      renderAll();
+    }
+
+    async function addWalkIn() {
+      const nameInput = document.getElementById("walkin-name");
+      const name = nameInput.value.trim();
+      if (!name) return showBanner("Please enter a guest name.", "error");
+      const [partySize, tableCategory] = document.getElementById("walkin-size").value.split("|");
+
+      const newRow = {
+        Row_ID: "wi-" + Date.now(), Branch: currentBranch, Customer_Name: name,
+        Phone_Normalized: "Walk-in", Party_Size: Number(partySize), Table_Category: tableCategory,
+        Status: "Waiting", HeadsUp_Sent: "No", Notified_Time: ""
+      };
+      DATA[currentBranch].push(newRow);
+      nameInput.value = "";
+      const msg = `Added walk-in: ${name} (${partySize}p) to ${currentBranch}.`;
+      showBanner(msg, "success");
+      addLog(currentBranch, msg);
+      renderAll();
+    }
+
+    // ==================== 3. FLOOR-PLAN MAP LOGIC ====================
+    function setMapPerspective(p) {
+      mapPerspective = p;
+      document.getElementById("map-mode-cleaner").classList.toggle("active", p === "cleaner");
+      document.getElementById("map-mode-customer").classList.toggle("active", p === "customer");
+      document.getElementById("map-hint").innerHTML = p === "cleaner"
+        ? "Tap any table when cleaned to light it up green for the next party. <strong>Tap a glowing green table again</strong> once the customer is seated to turn off the glow."
+        : "Customer phone view: all other tables are dimmed; your assigned table pulses bright green.";
+      renderFloorplan();
+    }
+
+    function toggleCombineMode() {
+      combineMode = !combineMode;
+      selectedTables = [];
+      const btn = document.getElementById("combine-toggle");
+      btn.classList.toggle("on", combineMode);
+      btn.textContent = `Combine 2 Tables: ${combineMode ? "ON" : "OFF"}`;
+      renderFloorplan();
+    }
+
+    async function markActiveTableSeated() {
+      const tblLabel = selectedTables.join(" + ");
+      if (activeTableGuestId) {
+        await runHostAction("seat", activeTableGuestId);
+      }
+      clearMapGlowUI();
+      showBanner(`✓ <strong>${tblLabel || "Table"}</strong> cleared — customer seated and table glow turned off.`, "success");
+      addLog(currentBranch, `Seated customer at ${tblLabel || "table"} (glow cleared).`);
+      renderAll();
+    }
+
+    async function handleTableTap(tableId) {
+      if (mapPerspective === "customer") return;
+
+      // If host/staff clicks a table that is ALREADY glowing green -> mark seated & turn off glow!
+      if (!combineMode && selectedTables.includes(tableId)) {
+        await markActiveTableSeated();
+        return;
+      }
+
+      const tables = FLOORPLANS[currentBranch];
+      const tbl = tables.find(t => t.id === tableId);
+      if (!tbl) return;
+
+      if (combineMode && currentBranch === "Naccache" && tbl.type === "standard") {
+        if (!selectedTables.includes(tableId)) selectedTables.push(tableId);
+        if (selectedTables.length < 2) {
+          renderFloorplan();
+          showBanner(`Selected ${tableId}. Tap one more adjacent 4-top to combine for 7–8+ guests.`, "empty");
+          return;
+        }
+        const pairLabel = selectedTables.join(" + ");
+        const res = await markReady("Naccache", "combined_table", pairLabel);
+        activeTableGuestId = res && res.guest ? res.guest.Row_ID : null;
+        updateWhatsAppPreview(pairLabel, res && res.guest ? res.guest : { Customer_Name: "Next 7–8+ Party", Party_Size: 8 });
+        combineMode = false;
+        document.getElementById("combine-toggle").classList.remove("on");
+        document.getElementById("combine-toggle").textContent = "Combine 2 Tables: OFF";
+        renderFloorplan();
+        return;
+      }
+
+      selectedTables = [tableId];
+      const res = await markReady(currentBranch, tbl.type, tbl.label);
+      activeTableGuestId = res && res.guest ? res.guest.Row_ID : null;
+      updateWhatsAppPreview(tbl.label, res && res.guest ? res.guest : { Customer_Name: "Guest", Party_Size: tbl.type === "standard" ? 4 : 6 });
+      renderFloorplan();
+    }
+
+    function updateWhatsAppPreview(tableLabel, guest) {
+      document.getElementById("wa-msg-text").innerHTML =
+        `Your table at <strong>The Bros (${currentBranch})</strong> is ready! 🎉<br><br>` +
+        `<strong>Party:</strong> ${guest.Customer_Name} (${guest.Party_Size} people)<br>` +
+        `<strong>Assigned:</strong> ${tableLabel}<br><br>` +
+        `Tap below to see your exact table highlighted green on the floor plan. Please arrive within 10 minutes.`;
+      document.getElementById("customer-countdown").classList.remove("hidden");
+      document.getElementById("btn-clear-glow").classList.remove("hidden");
+      document.getElementById("cd-guest-label").textContent = `${guest.Customer_Name} (${guest.Party_Size} Guests) • ${tableLabel}`;
+      startCountdown(600);
+    }
+
+    function startCountdown(seconds) {
+      if (countdownInterval) clearInterval(countdownInterval);
+      let rem = seconds;
+      const el = document.getElementById("cd-timer");
+      const tick = () => {
+        const m = String(Math.floor(rem / 60)).padStart(2, "0");
+        const s = String(rem % 60).padStart(2, "0");
+        el.textContent = `${m}:${s}`;
+        if (rem > 0) rem--;
+      };
+      tick();
+      countdownInterval = setInterval(tick, 1000);
+    }
+
+    function renderFloorplan() {
+      document.getElementById("map-title").textContent = `${currentBranch} — Interactive Floor Plan`;
+      const tables = FLOORPLANS[currentBranch];
+      const isCust = mapPerspective === "customer";
+
+      const shapes = tables.map(t => {
+        const isSel = selectedTables.includes(t.id);
+        let fill = "#15213b", stroke = "#33528a", textFill = "#e2e8f0";
+        if (isSel) {
+          fill = "#10b981"; stroke = "#6ee7b7"; textFill = "#04261c";
+        } else if (isCust) {
+          fill = "#0c1221"; stroke = "#1a2540"; textFill = "#475569";
+        } else {
+          if (t.type === "circular_booth") { fill = "#3b1d6e"; stroke = "#8b5cf6"; }
+          if (t.type === "large_bench") { fill = "#0f2d6b"; stroke = "#3b9eff"; }
+        }
+        const cls = `tbl-shape ${isSel ? "tbl-active" : ""}`;
+        if (t.shape === "circle") {
+          return `
+            <g class="${cls}" onclick="handleTableTap('${t.id}')">
+              <circle cx="${t.cx}" cy="${t.cy}" r="${t.r}" fill="${fill}" stroke="${stroke}" stroke-width="2.5" />
+              <text x="${t.cx}" y="${t.cy + 4}" text-anchor="middle" fill="${textFill}" font-size="11" font-weight="800">${t.label}</text>
+            </g>`;
+        }
+        return `
+          <g class="${cls}" onclick="handleTableTap('${t.id}')">
+            <rect x="${t.x}" y="${t.y}" width="${t.w}" height="${t.h}" rx="10" fill="${fill}" stroke="${stroke}" stroke-width="2.5" />
+            <text x="${t.x + t.w/2}" y="${t.y + t.h/2 + 4}" text-anchor="middle" fill="${textFill}" font-size="11.5" font-weight="800">${t.label}</text>
+          </g>`;
+      }).join("");
+
+      document.getElementById("svg-container").innerHTML = `
+        <svg class="floorplan" viewBox="0 0 500 310" xmlns="http://www.w3.org/2000/svg">
+          <rect x="12" y="12" width="476" height="286" rx="14" fill="#091021" stroke="#1d3566" stroke-width="2"/>
+          <text x="145" y="42" text-anchor="middle" fill="#64748b" font-size="11" font-weight="700">${currentBranch === "Mar Mikhael" ? "INDOOR DINING (1–4)" : "MODULAR 4-TOPS (COMBINABLE)"}</text>
+          <text x="375" y="42" text-anchor="middle" fill="#64748b" font-size="11" font-weight="700">${currentBranch === "Mar Mikhael" ? "COURTYARD BENCHES" : "CIRCULAR BOOTHS (5–6 MAX)"}</text>
+          <line x1="260" y1="30" x2="260" y2="255" stroke="#1e293b" stroke-dasharray="5 5" stroke-width="2"/>
+          ${shapes}
+          <rect x="195" y="268" width="110" height="24" rx="6" fill="#ffd000"/>
+          <text x="250" y="284" text-anchor="middle" fill="#060a14" font-size="11" font-weight="900">▲ ENTRANCE</text>
+        </svg>`;
+    }
+
+    // ==================== 4. LOCATION WALLET CARD LOGIC ====================
+    function openWalletPass(platform) {
+      const url = platform === "apple" ? WALLET_CONFIG.appleWalletUrl : WALLET_CONFIG.googleWalletUrl;
+      if (url && url.startsWith("http")) {
+        window.location.href = url;
+        return;
+      }
+      showBanner(
+        `<strong>Wallet Pass Link Not Connected Yet:</strong> Create your signed ${platform === "apple" ? "Apple Wallet (.pkpass)" : "Google Wallet"} card on Pass2U / PassKit with your Mar Mikhael &amp; Naccache coordinates, then paste the URL into <code>WALLET_CONFIG</code> at the top of <code>index.html</code>.`,
+        "empty"
+      );
+    }
+
+    function updateGeoSim(dist) {
+      const d = Number(dist);
+      const valEl = document.getElementById("geo-dist-val");
+      const card = document.getElementById("lock-notif-card");
+      const body = document.getElementById("lock-notif-body");
+
+      if (d <= 100) {
+        valEl.textContent = `${d}m (Inside 100m Geofence)`;
+        valEl.style.color = "#10b981";
+        card.style.opacity = "1";
+        card.classList.add("pop");
+        body.textContent = `You're right around the corner from The Bros (${currentBranch})! Craving burgers, wings & fries? Stop by!`;
+      } else {
+        valEl.textContent = `${d}m (Outside Geofence)`;
+        valEl.style.color = "#94a3b8";
+        card.style.opacity = "0.28";
+        card.classList.remove("pop");
+        body.textContent = `Silent on lock screen (customer is ${d}m away). Triggers automatically when entering 100m.`;
+      }
+    }
+
+    // ==================== URL PARAMETER BOOTSTRAP ====================
+    (function init() {
+      const params = new URLSearchParams(window.location.search);
+      const b = (params.get("branch") || "").toLowerCase();
+      if (b.includes("nac")) currentBranch = "Naccache";
+
+      const view = (params.get("view") || "").toLowerCase();
+      if (["cleaner", "host", "map", "wallet"].includes(view)) currentView = view;
+
+      // Smart NFC auto-redirect if ?view=wallet&autoadd=1 is used on an NFC tag
+      if (currentView === "wallet" && params.get("autoadd") === "1") {
+        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+        if (isIOS && WALLET_CONFIG.appleWalletUrl) {
+          window.location.href = WALLET_CONFIG.appleWalletUrl;
+          return;
+        }
+        if (!isIOS && WALLET_CONFIG.googleWalletUrl) {
+          window.location.href = WALLET_CONFIG.googleWalletUrl;
+          return;
+        }
+      }
+
+      const tbl = params.get("table");
+      if (tbl) {
+        currentView = "map";
+        selectedTables = tbl.split(",");
+        if (params.get("mode") === "customer") {
+          setMapPerspective("customer");
+          updateWhatsAppPreview(selectedTables.join(" + "), {
+            Customer_Name: params.get("guest") || "Guest",
+            Party_Size: params.get("size") || 4
+          });
+        }
+      }
+
+      selectBranch(currentBranch);
+      selectView(currentView);
+    })();
+  </script>
+</body>
+</html>
